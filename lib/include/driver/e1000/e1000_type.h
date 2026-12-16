@@ -142,6 +142,7 @@ struct e1000_tx_desc {
 #define E1000_RCTL_UPE      0x00000008  /* Unicast promiscuous mode enable  */
 #define E1000_RCTL_MPE      0x00000010  /* Multicast promiscuous mode enable*/
 #define E1000_RCTL_BAM      0x00008000  /* Broadcast enable                 */
+#define E1000_RCTL_SECRC    0x04000000  /* Strip Ethernet CRC               */
 
 // E1000 transmit control register
 #define E1000_TCTL_EN       0x00000002  /* Enable TX path                   */

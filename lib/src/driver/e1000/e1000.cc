@@ -151,9 +151,12 @@ void E1000_device::start_rx_queue(int queue_id) {
     (void) queue_id;
 
     // Merely kicks of the RX part by setting the RX enabled bit in RCTL
-    // Also enables reception of broadcast frames (BAM)
+    // Also enables reception of broadcast frames (BAM) and strips the
+    // Ethernet CRC (SECRC): users expect the frame only, and a full-sized
+    // frame with CRC does not fit into a buffer sized for MTU + header.
     uint32_t rctl = get_reg32(baddr[0], E1000_RCTL);
-    set_reg32(baddr[0], E1000_RCTL, rctl | E1000_RCTL_EN | E1000_RCTL_BAM);
+    set_reg32(baddr[0], E1000_RCTL,
+              rctl | E1000_RCTL_EN | E1000_RCTL_BAM | E1000_RCTL_SECRC);
 }
 
 /* Kicks of the TX part by configuring the TCTL register accordingly        */
